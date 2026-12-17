@@ -1,0 +1,25 @@
+name: Compilar plugin (Windows VST3)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar (CMake)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Subir el plugin compilado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Afinador-de-voces-VST3
+          path: build/AfinadorDeVoces_artefacts/Release/VST3/
